@@ -1,3 +1,5 @@
+import portrait from "@/assets/telvin_portrait.jpg.asset.json";
+
 /**
  * ✦ EDIT EVERYTHING PERSONAL HERE ✦
  * Images: put an import or URL in each field. Leave "" to show an elegant empty frame.
@@ -8,7 +10,7 @@ export const birthday = {
   images: {
     castle: "",
     cake: "",
-    friendPhoto: "",
+    friendPhoto: portrait.url,
     letter: "",
   },
   songs: [
