@@ -21,7 +21,7 @@ function CastleBackdrop() {
     <div className="absolute inset-0" style={{ transform: "translate(calc(var(--px,0) * -14px), calc(var(--py,0) * -10px))", transition: "transform 0.6s ease-out" }}>
       <div className="absolute -inset-8 bg-night" />
       {castle ? (
-        <img src={castle} alt="The gothic castle at midnight" className="absolute -inset-8 h-[calc(100%+4rem)] w-[calc(100%+4rem)] object-cover opacity-80 animate-slow-zoom" />
+        <img src={castle} alt="The gothic castle at midnight" className="absolute -inset-8 h-[calc(100%+4rem)] w-[calc(100%+4rem)] object-cover opacity-80 animate-slow-zoom" style={{ objectPosition: "32% center" }} />
       ) : (
         <div className="absolute inset-x-0 bottom-[18%] flex justify-center opacity-50">
           <Placeholder label="Castle image" className="h-40 w-64" />
