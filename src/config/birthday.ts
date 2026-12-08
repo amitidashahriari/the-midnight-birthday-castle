@@ -1,4 +1,5 @@
 import portrait from "@/assets/telvin_portrait.jpg.asset.json";
+import gate from "@/assets/castle_gate.jpg.asset.json";
 
 /**
  * ✦ EDIT EVERYTHING PERSONAL HERE ✦
@@ -11,7 +12,7 @@ import portrait from "@/assets/telvin_portrait.jpg.asset.json";
 export const birthday = {
   friendName: "Telvin",
   images: {
-    castle: "",
+    castle: gate.url,
     friendPhoto: portrait.url,
     letter: "",
   },
