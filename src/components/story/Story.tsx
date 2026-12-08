@@ -5,7 +5,7 @@ import * as sfx from "./audio";
 
 const CHAPTERS = ["The Gates", "The Hall", "The Reveal", "The Portrait", "The Letter", "The Soundtrack", "The Last Page"];
 const name = birthday.friendName;
-const { castle, cake, friendPhoto, letter } = birthday.images;
+const { castle, friendPhoto, letter } = birthday.images;
 const letterText = birthday.letterText;
 
 function Scene({ children, className = "" }: { children: ReactNode; className?: string }) {
@@ -79,7 +79,7 @@ function Burst() {
   );
 }
 
-function Candle({ lit, i }: { lit: boolean; i: number }) {
+function Candle({ lit, i, h = 64 }: { lit: boolean; i: number; h?: number }) {
   return (
     <div className="relative flex flex-col items-center">
       <div className="relative h-8 w-4">
@@ -93,7 +93,25 @@ function Candle({ lit, i }: { lit: boolean; i: number }) {
         {!lit && <div className="absolute bottom-2 left-1/2 h-6 w-3 -translate-x-1/2 rounded-full bg-silver/40 blur-sm" style={{ animation: "smoke 2.5s ease-out forwards" }} />}
       </div>
       <div className="h-1 w-px bg-foreground/70" />
-      <div className="h-16 w-3 rounded-sm border border-silver-dim/40" style={{ background: "linear-gradient(90deg, oklch(0.75 0.005 260), oklch(0.95 0.003 260), oklch(0.7 0.005 260))" }} />
+      <div className="w-3 rounded-sm border border-silver-dim/40" style={{ height: h, background: "linear-gradient(90deg, oklch(0.75 0.005 260), oklch(0.95 0.003 260), oklch(0.7 0.005 260))" }} />
+      <div className="h-2.5 w-7 -translate-y-px rounded-b-[50%] border border-silver-dim/50" style={{ background: "linear-gradient(180deg, oklch(0.92 0.004 260), oklch(0.4 0.01 260))" }} />
+    </div>
+  );
+}
+
+function Candelabra({ lit }: { lit: boolean }) {
+  const arm = "linear-gradient(90deg, oklch(0.3 0.01 260), oklch(0.92 0.004 260) 45%, oklch(0.55 0.01 260) 70%, oklch(0.88 0.005 260))";
+  return (
+    <div className="relative flex flex-col items-center">
+      <div className="flex items-end justify-center gap-8 sm:gap-12">
+        <Candle i={0} lit={lit} h={56} />
+        <Candle i={1} lit={lit} h={76} />
+        <Candle i={2} lit={lit} h={56} />
+      </div>
+      <div className="h-[3px] w-52 sm:w-64" style={{ background: arm, boxShadow: "0 2px 10px oklch(0 0 0 / 0.8)" }} />
+      <div className="h-10 w-1.5" style={{ background: "linear-gradient(90deg, oklch(0.35 0.01 260), oklch(0.9 0.004 260) 50%, oklch(0.4 0.01 260))" }} />
+      <div className="h-2 w-24 rounded-[50%]" style={{ background: arm, boxShadow: "0 8px 26px oklch(0 0 0 / 0.85)" }} />
+      <div className="mt-1 h-10 w-72 blur-2xl" style={{ background: "radial-gradient(ellipse at 50% 0%, oklch(0.9 0.01 90 / 0.16), transparent 70%)", opacity: lit ? 1 : 0.15, transition: "opacity 1.6s ease" }} />
     </div>
   );
 }
@@ -142,12 +160,8 @@ function HallScene({ onWish }: { onWish: () => void }) {
       {burst && <Burst />}
       <div className="relative z-10 flex flex-col items-center text-center">
         <Title className="animate-fade-up">Tonight, this castle celebrates YOU.</Title>
-        <div className="relative mt-10 animate-fade-up" style={{ animationDelay: "0.6s" }}>
-          <div className="flex justify-center gap-6 sm:gap-10">{[0, 1, 2].map((i) => <Candle key={i} i={i} lit={lit} />)}</div>
-          <div className="mt-4 transition-all duration-[2000ms]" style={{ filter: lit ? "brightness(1)" : "brightness(0.55)" }}>
-            {cake ? <img src={cake} alt="The birthday cake" className="mx-auto max-h-[45svh] w-auto max-w-full object-contain drop-shadow-[0_20px_40px_oklch(0_0_0/0.8)]" />
-              : <Placeholder label="Birthday cake image" className="h-56 w-72 sm:w-96" />}
-          </div>
+        <div className="relative mt-12 animate-fade-up" style={{ animationDelay: "0.6s" }}>
+          <Candelabra lit={lit} />
         </div>
         <p className="mt-10 font-serif text-xl italic text-foreground/85 animate-fade-up sm:text-2xl" style={{ animationDelay: "1.4s" }}>Close your eyes and make a wish...</p>
         <button className="btn-silver mt-8 animate-fade-up" style={{ animationDelay: "2s" }} onClick={wish} disabled={!lit}>I'VE MADE MY WISH</button>
@@ -328,7 +342,7 @@ function SoundtrackScene({ onNext }: { onNext: () => void }) {
                   {s.artwork ? <img src={s.artwork} alt="" className="h-12 w-12 border border-silver-dim/40 object-cover" />
                     : <div className="flex h-12 w-12 shrink-0 items-center justify-center border border-silver-dim/40 bg-secondary text-silver-dim">♪</div>}
                   <div className="min-w-0 flex-1">
-                    <p className="truncate font-title text-sm tracking-wider text-foreground">{s.title}</p>
+                    <p className="line-clamp-2 font-title text-sm tracking-wider text-foreground">{s.title}</p>
                     <p className="truncate text-sm italic text-muted-foreground">{s.artist}</p>
                   </div>
                   {has ? (
