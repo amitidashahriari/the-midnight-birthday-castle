@@ -4,7 +4,7 @@
  * Letter: an image URL (png/jpg) or a PDF URL.
  */
 export const birthday = {
-  friendName: "Tolvin",
+  friendName: "Telvin",
   images: {
     castle: "",
     cake: "",
