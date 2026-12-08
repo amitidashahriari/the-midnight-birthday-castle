@@ -6,6 +6,7 @@ import * as sfx from "./audio";
 const CHAPTERS = ["The Gates", "The Hall", "The Reveal", "The Portrait", "The Letter", "The Soundtrack", "The Last Page"];
 const name = birthday.friendName;
 const { castle, cake, friendPhoto, letter } = birthday.images;
+const letterText = birthday.letterText;
 
 function Scene({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
@@ -204,6 +205,32 @@ function PortraitScene({ onNext }: { onNext: () => void }) {
   );
 }
 
+function LetterPaper() {
+  return (
+    <div className="relative px-6 py-10 sm:px-14 sm:py-14" style={{
+      background: "linear-gradient(180deg, oklch(0.14 0.004 260), oklch(0.09 0.003 260) 55%, oklch(0.115 0.004 260))",
+      boxShadow: "inset 0 0 90px oklch(0 0 0 / 0.75)",
+    }}>
+      <div className="pointer-events-none absolute inset-3 border border-silver-dim/25" aria-hidden />
+      <div className="pointer-events-none absolute inset-0" aria-hidden
+        style={{ background: "radial-gradient(ellipse 65% 40% at 50% 0%, oklch(0.9 0.005 260 / 0.08), transparent 70%)" }} />
+      <p className="text-center font-title text-xs tracking-[0.35em] text-silver-dim uppercase sm:text-sm">{letterText.salutation}</p>
+      <Divider />
+      <div className="text-left font-serif text-lg leading-relaxed text-foreground/85 sm:text-xl sm:leading-8 space-y-5">
+        {letterText.paragraphs.map((p, i) => p.emphasis ? (
+          <p key={i} className="py-3 text-center font-serif text-2xl italic text-silver-gradient glow-text sm:text-3xl">{p.text}</p>
+        ) : (
+          <p key={i} className={i === 0 ? "first-letter:float-left first-letter:mr-3 first-letter:mt-1 first-letter:font-display first-letter:text-6xl first-letter:leading-[0.75] first-letter:text-silver-bright" : ""}>{p.text}</p>
+        ))}
+      </div>
+      <div className="mt-10 text-right">
+        <p className="font-serif text-lg italic text-foreground/80">{letterText.closing}</p>
+        <p className="mt-2 font-display text-2xl text-silver-gradient">{letterText.signature}</p>
+      </div>
+    </div>
+  );
+}
+
 function LetterScene({ opened, setOpened, onNext }: { opened: boolean; setOpened: (b: boolean) => void; onNext: () => void }) {
   const [stage, setStage] = useState(opened ? 3 : 0); // 0 sealed,1 flap,2 slide,3 reading
   const open = () => {
@@ -251,6 +278,7 @@ function LetterScene({ opened, setOpened, onNext }: { opened: boolean; setOpened
               {letter ? (isPdf
                 ? <iframe src={letter} title="Your letter" className="h-[75svh] w-full bg-foreground" />
                 : <a href={letter} target="_blank" rel="noreferrer" title="Open full size"><img src={letter} alt="Your personal letter" className="block h-auto w-full" style={{ transformOrigin: "top", animation: "fade-up 2s ease both" }} /></a>)
+                : letterText.paragraphs.length ? <LetterPaper />
                 : <Placeholder label="Your personal letter" className="h-[50svh] w-full" />}
             </div>
             {letter && !isPdf && <p className="mt-3 text-sm text-muted-foreground">Tap the letter to view it full size.</p>}
